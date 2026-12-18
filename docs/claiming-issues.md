@@ -4,13 +4,13 @@ Welcome to OpenTrail! To give every contributor a fair chance to participate and
 
 ## Quick Reference
 
-| Action / Policy | Command or Rule | 
-| ----- | ----- | 
-| **Claim an issue** | Comment `/claim` on an open, `available` issue | 
-| **Release an issue** | Comment `/unclaim` on an issue assigned to you | 
-| **Active claim limit** | Maximum of **2** active issues per contributor | 
-| **Stale reminder** | Triggered after **3 days** of inactivity (`stale` label added) | 
-| **Auto-unassign** | Triggered after **5 days** of inactivity (`available` label restored) | 
+| Action / Policy | Command or Rule |
+| ----- | ----- |
+| **Claim an issue** | Comment `/claim` on an open, `available` issue |
+| **Release an issue** | Comment `/unclaim` on an issue assigned to you |
+| **Active claim limit** | Maximum of **2** active issues per contributor |
+| **Stale reminder** | Triggered after **3 days** of inactivity (`stale` label added) |
+| **Auto-unassign** | Triggered after **5 days** of inactivity with no linked open PR (`available` label restored) |
 
 ## 1. Finding an Issue to Work On
 
@@ -21,8 +21,7 @@ Before claiming a task, make sure it is open for assignment and matches your con
 2. Filter the issue list by combining the `available` label with your contributor tier label:
 
    ```
-   is:issue is:open label:available label:<your-tier-label>
-   
+   is:issue is:open label:available label:"<your-tier-label>"
    ```
 
    *(Check [CONTRIBUTING.md](../CONTRIBUTING.md) for the exact tier label names used in this repository.)*
@@ -37,15 +36,14 @@ Once you find a task you are ready to work on:
 
    ```
    /claim
-   
    ```
 
-2. # The OpenTrail bot will check your eligibility and automatically assign the issue to you.
+2. The OpenTrail bot will check your eligibility and automatically assign the issue to you.
 
-> \[!NOTE\]
+> [!NOTE]
 > **Active Claim Limit:** To keep issues accessible to the whole community, you may have a **maximum of 2 active claims** at a time. If you already have 2 assigned issues, the bot will decline new `/claim` requests until you either merge a pull request that closes an existing task or release one with `/unclaim`.
 
-# 3. Unclaiming an Issue
+## 3. Unclaiming an Issue
 
 Life gets busy, and priorities shift—that is completely okay! If you realize you can no longer finish a task you claimed, please release it as soon as possible so another contributor can pick it up.
 
@@ -53,10 +51,9 @@ Leave a comment on the issue with:
 
 ```
 /unclaim
-
 ```
 
-> \[!TIP\]
+> [!TIP]
 > If you have already started investigating or hit a blocker, leaving a short note about what you tried is hugely appreciated and helps the next contributor get a head start.
 
 ## 4. Inactivity & Auto-Unassign Policy
@@ -65,7 +62,7 @@ To prevent tasks from stalling indefinitely, our bot monitors activity on all cl
 
 * **3-Day Stale Reminder:** If there is no activity (comments, linked commits, or a draft pull request) on your claimed issue for **3 days**, the bot applies the `stale` label and pings you with a friendly check-in. If you are still working on it, simply post a brief status update or open a Draft PR.
 
-* **5-Day Auto-Unassign:** If the issue remains inactive for **5 days** total (2 days after the stale reminder), the bot automatically unassigns you and restores the `available` label so someone else can take over.
+* **5-Day Auto-Unassign:** If the issue remains inactive for **5 days** total (2 days after the stale reminder) and has **no linked open PR**, the bot automatically unassigns you and restores the `available` label so someone else can take over.
 
 ## Frequently Asked Questions
 
@@ -84,5 +81,4 @@ Make sure your changes align with the workflow rules in [CONTRIBUTING.md](../CON
 
 ```
 npm run check
-
 ```
