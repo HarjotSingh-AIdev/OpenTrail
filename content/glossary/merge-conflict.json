@@ -1,0 +1,10 @@
+{
+"slug": "merge-conflict",
+"term": "Merge-Conflict",
+"definition":"A merge conflict occurs when Git cannot automatically combine changes from different branches, usually because the same part of the file has been modified differently by differnt contributors. Git marks the conflict sections so the developer can review and resolve them manually ",
+"example": "git status",
+"related": ["branch","pull-request"],
+
+"author":"sainiparvesh681-cmd"
+}
+
